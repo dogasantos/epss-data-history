@@ -1,4 +1,5 @@
 import gzip
+import json
 import sys
 import tempfile
 import unittest
@@ -61,6 +62,17 @@ class UpdateTest(unittest.TestCase):
         epss.update(self.root, scores("2026-01-01", {"CVE-2021-1000": 0.1}))
         epss.update(self.root, scores("2026-01-02", {"CVE-2021-1000": 0.4}, model="v2"))
         self.assertIn("not comparable", self.readme.read_text())
+
+    def test_json_has_the_same_scores_as_the_csv(self):
+        epss.write_json(self.root, scores("2026-01-01", {"CVE-2021-1000": 0.25}))
+        content = (self.root / epss.JSON_FILE).read_bytes()
+        document = json.loads(content)
+        self.assertEqual(document["cves"], {"CVE-2021-1000": {"epss": 0.25, "percentile": 0.5}})
+        self.assertEqual(document["metadata"]["score_date"], "2026-01-01")
+        self.assertEqual(document["metadata"]["total_cves"], 1)
+        self.assertEqual(gzip.decompress((self.root / f"{epss.JSON_FILE}.gz").read_bytes()),
+                         content)
+        self.assertEqual((self.root / "TAG").read_text(), "scores-2026-01-01")
 
     def test_repeated_download_changes_nothing(self):
         data = scores("2026-01-01", {"CVE-2021-1000": 0.5})

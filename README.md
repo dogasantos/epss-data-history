@@ -45,6 +45,13 @@ scores = {row["cve"]: float(row["epss"]) for row in csv.DictReader(lines[1:])}
 print(scores["CVE-2021-44228"])
 ```
 
+The same scores in JSON:
+
+```bash
+curl -sLO https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json
+jq '.cves["CVE-2021-44228"]' epss_scores-current.json
+```
+
 > [!TIP]
 > The full git history is over 2 GB. If you clone, use `git clone --depth 1`.
 
@@ -53,6 +60,7 @@ print(scores["CVE-2021-44228"])
 | File | Content |
 |---|---|
 | [`epss_scores-current.csv`](epss_scores-current.csv) | Latest scores, an exact copy of the official file |
+| [`epss_scores-current.json`](https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json) | Latest scores in JSON, attached to a release for each score date. Also as [`.json.gz`](https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json.gz) |
 | [`epss_history.csv`](epss_history.csv) | One row per day with the number of CVEs scored and how many reach 0.1, 0.5 and 0.9. 2024-12-01 is missing at the source |
 
 The first line of `epss_scores-current.csv` is a comment with the model version and score date. The columns come next:
@@ -60,6 +68,23 @@ The first line of `epss_scores-current.csv` is a comment with the model version 
 ```csv
 #model_version:v2026.06.15,score_date:2026-12-22T12:00:22Z
 cve,epss,percentile
+```
+
+The JSON file has the same scores, keyed by CVE:
+
+```json
+{
+  "metadata": {
+    "score_date": "2026-12-22",
+    "model_version": "v2026.06.15",
+    "source": "FIRST EPSS",
+    "source_url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+    "total_cves": 432111
+  },
+  "cves": {
+    "CVE-1999-0001": { "epss": 0.04753, "percentile": 0.92332 }
+  }
+}
 ```
 
 `epss` is the probability from 0 to 1. `percentile` is the share of CVEs with the same score or a lower one.

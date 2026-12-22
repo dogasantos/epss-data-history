@@ -8,6 +8,7 @@ import argparse
 import csv
 import gzip
 import io
+import json
 import re
 import sys
 import urllib.request
@@ -19,6 +20,7 @@ SOURCE_URL = "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz"
 SCORES_FILE = "epss_scores-current.csv"
 HISTORY_FILE = "epss_history.csv"
 CHART_FILE = "assets/epss-history.svg"
+JSON_FILE = "epss_scores-current.json"
 
 HEADER_PATTERN = re.compile(r"#model_version:([^,]+),score_date:(\d{4}-\d{2}-\d{2})")
 COLUMNS = ["cve", "epss", "percentile"]
@@ -187,6 +189,28 @@ def write_history(path, rows):
     write_text(path, buffer.getvalue())
 
 
+def write_json(directory, data):
+    """Write the scores as JSON, plain and gzipped, and the release tag for their date."""
+    model_version, score_date, _ = parse_scores(data)
+    rows = csv.reader(io.StringIO(data.decode("utf-8")))
+    cves = {row[0]: {"epss": float(row[1]), "percentile": float(row[2])}
+            for row in rows if row[0].startswith("CVE-")}
+    document = {
+        "metadata": {
+            "score_date": score_date,
+            "model_version": model_version,
+            "source": "FIRST EPSS",
+            "source_url": SOURCE_URL,
+            "total_cves": len(cves),
+        },
+        "cves": cves,
+    }
+    text = json.dumps(document, separators=(",", ":"))
+    write_text(directory / JSON_FILE, text)
+    (directory / f"{JSON_FILE}.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
+    write_text(directory / "TAG", f"scores-{score_date}")
+
+
 def check_scores(before, after, force):
     if not after[2]:
         raise ValueError("the EPSS file has no scores")
@@ -238,11 +262,14 @@ def main(argv=None):
     parser.add_argument("--source", default=SOURCE_URL, help="EPSS CSV URL or local path")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent,
                         help="directory to update (default: this repository)")
+    parser.add_argument("--dist", type=Path, help="also write the JSON release files here")
     parser.add_argument("--force", action="store_true",
                         help="publish even if the source shrank sharply")
     args = parser.parse_args(argv)
     try:
         update(args.root, read_source(args.source), args.force)
+        if args.dist:
+            write_json(args.dist, (args.root / SCORES_FILE).read_bytes())
     except (OSError, EOFError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
