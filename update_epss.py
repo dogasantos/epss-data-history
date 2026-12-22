@@ -189,26 +189,28 @@ def write_history(path, rows):
     write_text(path, buffer.getvalue())
 
 
-def write_json(directory, data):
-    """Write the scores as JSON, plain and gzipped, and the release tag for their date."""
+def render_json(data):
+    """Return the scores of an EPSS CSV as JSON, with one CVE per line."""
     model_version, score_date, _ = parse_scores(data)
     rows = csv.reader(io.StringIO(data.decode("utf-8")))
-    cves = {row[0]: {"epss": float(row[1]), "percentile": float(row[2])}
-            for row in rows if row[0].startswith("CVE-")}
-    document = {
-        "metadata": {
-            "score_date": score_date,
-            "model_version": model_version,
-            "source": "FIRST EPSS",
-            "source_url": SOURCE_URL,
-            "total_cves": len(cves),
-        },
-        "cves": cves,
-    }
-    text = json.dumps(document, separators=(",", ":"))
+    cves = [f'"{row[0]}": {{"epss": {float(row[1])}, "percentile": {float(row[2])}}}'
+            for row in rows if row[0].startswith("CVE-")]
+    metadata = json.dumps({
+        "score_date": score_date,
+        "model_version": model_version,
+        "source": "FIRST EPSS",
+        "source_url": SOURCE_URL,
+        "total_cves": len(cves),
+    })
+    return f'{{"metadata": {metadata},\n"cves": {{\n' + ",\n".join(cves) + "\n}}\n"
+
+
+def write_release(directory, data):
+    """Write the JSON release files and the release tag for their score date."""
+    text = render_json(data)
     write_text(directory / JSON_FILE, text)
     (directory / f"{JSON_FILE}.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
-    write_text(directory / "TAG", f"scores-{score_date}")
+    write_text(directory / "TAG", f"scores-{parse_scores(data)[1]}")
 
 
 def check_scores(before, after, force):
@@ -268,8 +270,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         update(args.root, read_source(args.source), args.force)
+        published = (args.root / SCORES_FILE).read_bytes()
+        write_text(args.root / JSON_FILE, render_json(published))
         if args.dist:
-            write_json(args.dist, (args.root / SCORES_FILE).read_bytes())
+            write_release(args.dist, published)
     except (OSError, EOFError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

@@ -48,7 +48,7 @@ print(scores["CVE-2021-44228"])
 The same scores in JSON:
 
 ```bash
-curl -sLO https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json
+curl -sLO https://raw.githubusercontent.com/dogasantos/epss-data-history/main/epss_scores-current.json
 jq '.cves["CVE-2021-44228"]' epss_scores-current.json
 ```
 
@@ -60,7 +60,7 @@ jq '.cves["CVE-2021-44228"]' epss_scores-current.json
 | File | Content |
 |---|---|
 | [`epss_scores-current.csv`](epss_scores-current.csv) | Latest scores, an exact copy of the official file |
-| [`epss_scores-current.json`](https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json) | Latest scores in JSON, attached to a release for each score date. Also as [`.json.gz`](https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json.gz) |
+| [`epss_scores-current.json`](epss_scores-current.json) | The same scores in JSON. Also attached to a [release](https://github.com/dogasantos/epss-data-history/releases/latest) for each score date, with a smaller [`.json.gz`](https://github.com/dogasantos/epss-data-history/releases/latest/download/epss_scores-current.json.gz) |
 | [`epss_history.csv`](epss_history.csv) | One row per day with the number of CVEs scored and how many reach 0.1, 0.5 and 0.9. 2024-12-01 is missing at the source |
 
 The first line of `epss_scores-current.csv` is a comment with the model version and score date. The columns come next:

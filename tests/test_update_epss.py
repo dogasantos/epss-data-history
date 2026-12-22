@@ -64,7 +64,7 @@ class UpdateTest(unittest.TestCase):
         self.assertIn("not comparable", self.readme.read_text())
 
     def test_json_has_the_same_scores_as_the_csv(self):
-        epss.write_json(self.root, scores("2026-01-01", {"CVE-2021-1000": 0.25}))
+        epss.write_release(self.root, scores("2026-01-01", {"CVE-2021-1000": 0.25}))
         content = (self.root / epss.JSON_FILE).read_bytes()
         document = json.loads(content)
         self.assertEqual(document["cves"], {"CVE-2021-1000": {"epss": 0.25, "percentile": 0.5}})
