@@ -14,7 +14,7 @@
 <!-- summary:start -->
 | Score date | CVEs scored | EPSS ≥ 0.5 | EPSS ≥ 0.9 | Model |
 |:---:|:---:|:---:|:---:|:---:|
-| **2026-12-22** | **432,111** | **4,505** | **874** | **v2026.06.15** |
+| **2026-12-23** | **433,425** | **4,506** | **874** | **v2026.06.15** |
 <!-- summary:end -->
 
 <img alt="Line chart of the number of CVEs with an EPSS score of 0.5 or higher, by day. The counts are in epss_history.csv." src="assets/epss-history.svg" width="100%">
@@ -109,20 +109,20 @@ curl -s 'https://api.first.org/data/v1/epss?cve=CVE-2021-44228&date=2024-06-01'
 ## Biggest rises
 
 <!-- rises:start -->
-From 2026-12-21 to 2026-12-22:
+From 2026-12-22 to 2026-12-23:
 
 | CVE | Before | After | Change |
 |---|---:|---:|---:|
-| [CVE-2026-127507](https://nvd.nist.gov/vuln/detail/CVE-2026-127507) | 0.073 | 0.506 | +0.433 |
-| [CVE-2026-120705](https://nvd.nist.gov/vuln/detail/CVE-2026-120705) | 0.397 | 0.718 | +0.321 |
-| [CVE-2019-1003029](https://nvd.nist.gov/vuln/detail/CVE-2019-1003029) | 0.744 | 0.967 | +0.223 |
-| [CVE-2003-0544](https://nvd.nist.gov/vuln/detail/CVE-2003-0544) | 0.069 | 0.274 | +0.204 |
-| [CVE-2026-143945](https://nvd.nist.gov/vuln/detail/CVE-2026-143945) | 0.048 | 0.177 | +0.129 |
-| [CVE-2026-0768](https://nvd.nist.gov/vuln/detail/CVE-2026-0768) | 0.281 | 0.394 | +0.114 |
-| [CVE-2025-7083](https://nvd.nist.gov/vuln/detail/CVE-2025-7083) | 0.516 | 0.620 | +0.105 |
-| [CVE-2023-51587](https://nvd.nist.gov/vuln/detail/CVE-2023-51587) | 0.360 | 0.401 | +0.041 |
-| [CVE-2025-6965](https://nvd.nist.gov/vuln/detail/CVE-2025-6965) | 0.558 | 0.596 | +0.038 |
-| [CVE-2026-129496](https://nvd.nist.gov/vuln/detail/CVE-2026-129496) | 0.111 | 0.147 | +0.037 |
+| [CVE-2026-18963](https://nvd.nist.gov/vuln/detail/CVE-2026-18963) | 0.081 | 0.342 | +0.261 |
+| [CVE-2026-101767](https://nvd.nist.gov/vuln/detail/CVE-2026-101767) | 0.026 | 0.075 | +0.049 |
+| [CVE-2024-28752](https://nvd.nist.gov/vuln/detail/CVE-2024-28752) | 0.031 | 0.073 | +0.041 |
+| [CVE-2023-5914](https://nvd.nist.gov/vuln/detail/CVE-2023-5914) | 0.755 | 0.787 | +0.033 |
+| [CVE-2023-7002](https://nvd.nist.gov/vuln/detail/CVE-2023-7002) | 0.308 | 0.339 | +0.031 |
+| [CVE-2026-0920](https://nvd.nist.gov/vuln/detail/CVE-2026-0920) | 0.011 | 0.041 | +0.030 |
+| [CVE-2026-156569](https://nvd.nist.gov/vuln/detail/CVE-2026-156569) | 0.012 | 0.042 | +0.030 |
+| [CVE-2025-24801](https://nvd.nist.gov/vuln/detail/CVE-2025-24801) | 0.211 | 0.240 | +0.029 |
+| [CVE-2009-1862](https://nvd.nist.gov/vuln/detail/CVE-2009-1862) | 0.212 | 0.240 | +0.028 |
+| [CVE-2012-2611](https://nvd.nist.gov/vuln/detail/CVE-2012-2611) | 0.415 | 0.443 | +0.027 |
 <!-- rises:end -->
 
 ## Run it yourself
