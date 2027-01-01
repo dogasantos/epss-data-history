@@ -14,7 +14,7 @@
 <!-- summary:start -->
 | Score date | CVEs scored | EPSS ≥ 0.5 | EPSS ≥ 0.9 | Model |
 |:---:|:---:|:---:|:---:|:---:|
-| **2026-12-31** | **437,060** | **4,516** | **884** | **v2026.06.15** |
+| **2027-01-01** | **437,499** | **4,516** | **884** | **v2026.06.15** |
 <!-- summary:end -->
 
 <img alt="Line chart of the number of CVEs with an EPSS score of 0.5 or higher, by day. The counts are in epss_history.csv." src="assets/epss-history.svg" width="100%">
@@ -109,20 +109,20 @@ curl -s 'https://api.first.org/data/v1/epss?cve=CVE-2021-44228&date=2024-06-01'
 ## Biggest rises
 
 <!-- rises:start -->
-From 2026-12-30 to 2026-12-31:
+From 2026-12-31 to 2027-01-01:
 
 | CVE | Before | After | Change |
 |---|---:|---:|---:|
-| [CVE-2026-75604](https://nvd.nist.gov/vuln/detail/CVE-2026-75604) | 0.348 | 0.454 | +0.105 |
-| [CVE-2026-152654](https://nvd.nist.gov/vuln/detail/CVE-2026-152654) | 0.027 | 0.074 | +0.047 |
-| [CVE-2025-24587](https://nvd.nist.gov/vuln/detail/CVE-2025-24587) | 0.331 | 0.364 | +0.033 |
-| [CVE-2023-52252](https://nvd.nist.gov/vuln/detail/CVE-2023-52252) | 0.032 | 0.063 | +0.031 |
-| [CVE-2026-160619](https://nvd.nist.gov/vuln/detail/CVE-2026-160619) | 0.015 | 0.039 | +0.024 |
-| [CVE-2025-43400](https://nvd.nist.gov/vuln/detail/CVE-2025-43400) | 0.079 | 0.096 | +0.017 |
-| [CVE-2022-38627](https://nvd.nist.gov/vuln/detail/CVE-2022-38627) | 0.048 | 0.065 | +0.016 |
-| [CVE-2021-27410](https://nvd.nist.gov/vuln/detail/CVE-2021-27410) | 0.019 | 0.033 | +0.014 |
-| [CVE-2021-27408](https://nvd.nist.gov/vuln/detail/CVE-2021-27408) | 0.017 | 0.030 | +0.013 |
-| [CVE-2026-157840](https://nvd.nist.gov/vuln/detail/CVE-2026-157840) | 0.009 | 0.022 | +0.013 |
+| [CVE-2019-6470](https://nvd.nist.gov/vuln/detail/CVE-2019-6470) | 0.088 | 0.177 | +0.088 |
+| [CVE-2026-160777](https://nvd.nist.gov/vuln/detail/CVE-2026-160777) | 0.014 | 0.085 | +0.071 |
+| [CVE-2025-8155](https://nvd.nist.gov/vuln/detail/CVE-2025-8155) | 0.269 | 0.298 | +0.029 |
+| [CVE-2017-16740](https://nvd.nist.gov/vuln/detail/CVE-2017-16740) | 0.072 | 0.098 | +0.026 |
+| [CVE-2025-8159](https://nvd.nist.gov/vuln/detail/CVE-2025-8159) | 0.222 | 0.247 | +0.025 |
+| [CVE-2026-149566](https://nvd.nist.gov/vuln/detail/CVE-2026-149566) | 0.022 | 0.045 | +0.023 |
+| [CVE-2026-61500](https://nvd.nist.gov/vuln/detail/CVE-2026-61500) | 0.643 | 0.663 | +0.020 |
+| [CVE-2026-94127](https://nvd.nist.gov/vuln/detail/CVE-2026-94127) | 0.646 | 0.666 | +0.020 |
+| [CVE-2016-10036](https://nvd.nist.gov/vuln/detail/CVE-2016-10036) | 0.234 | 0.252 | +0.018 |
+| [CVE-2017-7899](https://nvd.nist.gov/vuln/detail/CVE-2017-7899) | 0.047 | 0.063 | +0.016 |
 <!-- rises:end -->
 
 ## Run it yourself
